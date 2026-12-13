@@ -2,9 +2,12 @@
 
 import argparse
 import sys
+import shutil
+from tempfile import TemporaryDirectory
 from pathlib import Path
 
 from src.shell import Shell
+from src.vfs import Vfs
 
 
 def interactive(shell):
@@ -43,6 +46,8 @@ def options():
     parser = argparse.ArgumentParser(description="Эмулятор UNIX")
     parser.add_argument("--vfs", type=Path, help="каталог VFS")
     parser.add_argument("--script", type=Path, help="стартовый сценарий")
+    parser.add_argument("--allow-reset", action="store_true",
+                        help="разрешить удаление содержимого папки VFS")
     return parser.parse_args()
 
 
@@ -57,9 +62,17 @@ def session(shell, path):
 def main():
     """Вывести настройки и запустить сеанс."""
     args = options()
-    print("VFS:", args.vfs, "Сценарий:", args.script)
+    print("VFS:", args.vfs or "временная копия", "Сценарий:", args.script)
+    print("Очистка разрешена:", args.allow_reset or not args.vfs)
     try:
-        return session(Shell(), args.script)
+        if args.vfs:
+            vfs = Vfs(args.vfs, args.allow_reset)
+            return session(Shell(vfs), args.script)
+        with TemporaryDirectory() as folder:
+            source = Path(__file__).resolve().parents[1] / "examples/deep"
+            target = Path(folder) / "demo"
+            shutil.copytree(source, target, symlinks=True)
+            return session(Shell(Vfs(target, True)), args.script)
     except (OSError, ValueError) as error:
         print("Ошибка:", error, file=sys.stderr)
         return 1

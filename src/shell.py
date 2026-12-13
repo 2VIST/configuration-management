@@ -3,15 +3,19 @@
 import getpass
 import socket
 
+from src.vfs import Vfs
+
 
 class Shell:
     """Состояние сеанса."""
 
-    def __init__(self):
+    def __init__(self, vfs=None):
         """Получить имя пользователя и компьютера."""
+        self.vfs = vfs or Vfs()
         self.host = f"{getpass.getuser()}@{socket.gethostname()}"
         self.cwd = "/"
         self.commands = {"ls": self.ls, "cd": self.cd}
+        self.commands["vfs-init"] = self.reset
 
     def prompt(self):
         """Составить приглашение."""
@@ -42,3 +46,11 @@ class Shell:
         if len(args) > 1:
             raise ValueError("Использование: cd [путь]")
         print("cd", *args)
+
+    def reset(self, args):
+        """Восстановить пустую VFS."""
+        if args:
+            raise ValueError("Использование: vfs-init")
+        self.vfs.reset()
+        self.cwd = "/"
+        print("VFS очищена")
