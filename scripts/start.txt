@@ -1,7 +1,8 @@
 # Пример запуска
 ls
-cd docs  # переход
 cd a b
 unknown
 exit x
+vfs-init x
+vfs-init
 exit
