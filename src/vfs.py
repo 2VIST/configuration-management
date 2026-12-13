@@ -68,3 +68,24 @@ class Vfs:
                 (Path(folder) / name).rmdir()
         if any(path.iterdir()):
             raise ValueError("Не удалось очистить каталог")
+
+    def resolve(self, cwd, path):
+        """Пройти путь от корня или текущего каталога."""
+        stack = [("", self.root)]
+        if path == "~" or path.startswith("~/"):
+            path = "/" + path[1:]
+        if not path.startswith("/"):
+            path = cwd.rstrip("/") + "/" + path
+        for part in path.split("/"):
+            current = stack[-1][1]
+            if not current.directory():
+                raise ValueError(f"{path}: не каталог")
+            if part == "..":
+                if len(stack) > 1:
+                    stack.pop()
+            elif part and part != ".":
+                if part not in current.children:
+                    raise ValueError(f"{path}: путь не найден")
+                stack.append((part, current.children[part]))
+        name = "/".join(pair[0] for pair in stack)
+        return name or "/", stack[-1][1]

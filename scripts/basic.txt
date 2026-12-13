@@ -1,0 +1,31 @@
+# Основные команды
+ls
+ls -a
+ls -l /docs
+ls -al
+ls title.txt
+cd /docs/a/b
+tail data.txt
+tail -n 2 data.txt
+tail -n 0 data.txt
+uniq data.txt
+uniq -c data.txt
+uniq -u data.txt
+uniq -d data.txt
+cd ..
+cd ./b
+cd ~
+cd docs
+cd
+cal
+cal 2 2024
+cal 2026
+# Ошибки
+ls -z
+cd title.txt
+cd missing
+tail -n -1 title.txt
+tail docs
+uniq missing
+cal 13 2026
+exit
