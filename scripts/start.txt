@@ -1,0 +1,7 @@
+# Пример запуска
+ls
+cd docs  # переход
+cd a b
+unknown
+exit x
+exit
