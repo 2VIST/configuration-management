@@ -1,0 +1,19 @@
+cp title.txt copy.txt
+cp copy.txt docs/
+cp docs/info.txt copy.txt
+tail copy.txt
+chown alex copy.txt
+ls -l
+cp -r docs backup
+chown -R student backup
+ls -l backup
+ls -l backup/a/b
+ls -l docs/a/b
+# Ошибки
+cp docs invalid
+cp title.txt title.txt
+cp -r docs docs/a
+cp missing x
+chown alex missing
+chown alex
+exit

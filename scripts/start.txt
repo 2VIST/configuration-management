@@ -1,8 +1,10 @@
 # Пример запуска
 ls
+ls -l
 cd a b
 unknown
 exit x
 vfs-init x
 vfs-init
+ls
 exit

@@ -17,6 +17,7 @@ class Shell(Commands):
         self.cwd = "/"
         self.commands = {"ls": self.ls, "cd": self.cd}
         self.commands.update(cal=cal, tail=self.tail, uniq=self.uniq)
+        self.commands.update(cp=self.cp, chown=self.chown)
         self.commands["vfs-init"] = self.reset
 
     def prompt(self):
