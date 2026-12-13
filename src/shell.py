@@ -3,10 +3,11 @@
 import getpass
 import socket
 
+from src.commands import Commands, cal
 from src.vfs import Vfs
 
 
-class Shell:
+class Shell(Commands):
     """Состояние сеанса."""
 
     def __init__(self, vfs=None):
@@ -15,6 +16,7 @@ class Shell:
         self.host = f"{getpass.getuser()}@{socket.gethostname()}"
         self.cwd = "/"
         self.commands = {"ls": self.ls, "cd": self.cd}
+        self.commands.update(cal=cal, tail=self.tail, uniq=self.uniq)
         self.commands["vfs-init"] = self.reset
 
     def prompt(self):
@@ -36,16 +38,6 @@ class Shell:
             raise ValueError(f"{name}: неизвестная команда")
         self.commands[name](args)
         return True
-
-    def ls(self, args):
-        """Показать аргументы ls."""
-        print("ls", *args)
-
-    def cd(self, args):
-        """Показать аргумент cd."""
-        if len(args) > 1:
-            raise ValueError("Использование: cd [путь]")
-        print("cd", *args)
 
     def reset(self, args):
         """Восстановить пустую VFS."""
